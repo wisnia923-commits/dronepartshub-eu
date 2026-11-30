@@ -82,7 +82,7 @@ const I18N = {
     found: 'Znaleziono',
     parts: 'części',
     catalog_title: 'Katalog części',
-    catalog_sub: '2471 części pasujących do T25, T50, T100',
+    catalog_sub: '1683 części pasujących do T25, T50, T100',
     
     // Hero & CTAs
     hero_title: 'Części do dronów rolniczych',
@@ -186,7 +186,7 @@ const I18N = {
     found: 'Знайдено',
     parts: 'запчастин',
     catalog_title: 'Каталог запчастин',
-    catalog_sub: '2471 запчастина для T25, T50, T100',
+    catalog_sub: '1683 запчастини для T25, T50, T100',
     
     // Hero & CTAs
     hero_title: 'Запчастини для сільгосп дронів',
@@ -290,7 +290,7 @@ const I18N = {
     found: 'Found',
     parts: 'parts',
     catalog_title: 'Parts Catalog',
-    catalog_sub: '2,471 spare parts for T25, T50, T100',
+    catalog_sub: '1,683 spare parts for T25, T50, T100',
     
     // Hero & CTAs
     hero_title: 'Agricultural drone parts',

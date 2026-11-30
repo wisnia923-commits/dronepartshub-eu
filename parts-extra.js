@@ -12,6 +12,11 @@
 (function () {
   const RAD = { pl: 'Radary i czujniki', en: 'Radars & Sensors', ua: 'Радари і датчики', cn: '雷达和传感器' };
   const RAD_RX = /radar|lidar|fisheye|binocular|vision sensor|radaru|lidaru|czujnik wizyjn|czujników wizyjn|czujnik stereo/i;
+  const DJI_RX = /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.[A-Z]{2}\d{6}(\.\d+)?(-\d+)?$/;
+  // Poprawki cen z bota, które są ewidentnie błędne → „cena na zapytanie”
+  const FIX = {
+    'BC.AG.SS001167': { cena_usd: null, na_zapytanie: true }, // radar przedni T100: bot podawał $34
+  };
   const ST = () => (typeof STATE !== 'undefined' ? STATE : null);
   const L = () => (ST() && ST().lang) || 'pl';
   const TXT = {
@@ -42,7 +47,11 @@
     const [res, extra] = await Promise.all([origFetch(input, init), getExtra()]);
     if (!res.ok) return res;
     let base = await res.json();
-    const arr = Array.isArray(base) ? base : (base.parts || []);
+    // Bot generuje też pozycje z wymyślonymi numerami (np. YC.JG.FTT25-008 „Filtr eksploatacyjny #8”).
+    // Pokazujemy tylko części z prawdziwym numerem DJI. Dane w parts.json zostają bez zmian.
+    const arr = (Array.isArray(base) ? base : (base.parts || []))
+      .filter(p => DJI_RX.test(String(p.numer_katalogowy || '')))
+      .map(p => (FIX[p.numer_katalogowy] ? Object.assign({}, p, FIX[p.numer_katalogowy]) : p));
     const have = new Set(arr.map(p => String(p.numer_katalogowy)));
     const merged = arr.concat(extra.filter(p => !have.has(String(p.numer_katalogowy)))).map(fixCategory);
     return new Response(JSON.stringify(merged), { status: 200, headers: { 'content-type': 'application/json' } });
