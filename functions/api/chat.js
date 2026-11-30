@@ -33,7 +33,7 @@ async function loadParts(request, env) {
   if (CACHE && Date.now() - CACHE_AT < 10 * 60 * 1000) return CACHE;
   const url = new URL('/parts.json', request.url);
   const r = env.ASSETS ? await env.ASSETS.fetch(url) : await fetch(url);
-  let list = (await r.json()).filter(p => /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.[A-Z]{2}\d{6}(\.\d+)?(-\d+)?$/.test(String(p.numer_katalogowy || '')))
+  let list = (await r.json()).filter(p => /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.([A-Z]{2}\d{6}|J\d{5})(\.(\d+|P))?(-\d+)?$/.test(String(p.numer_katalogowy || '')))
     .map(p => (p.numer_katalogowy === 'BC.AG.SS001167' ? Object.assign({}, p, { cena_usd: null }) : p));
   try {
     const ux = new URL('/parts-extra.json', request.url);

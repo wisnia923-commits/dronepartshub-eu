@@ -12,7 +12,7 @@
 (function () {
   const RAD = { pl: 'Radary i czujniki', en: 'Radars & Sensors', ua: 'Радари і датчики', cn: '雷达和传感器' };
   const RAD_RX = /radar|lidar|fisheye|binocular|vision sensor|radaru|lidaru|czujnik wizyjn|czujników wizyjn|czujnik stereo/i;
-  const DJI_RX = /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.[A-Z]{2}\d{6}(\.\d+)?(-\d+)?$/;
+  const DJI_RX = /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.([A-Z]{2}\d{6}|J\d{5})(\.(\d+|P))?(-\d+)?$/;
   // Poprawki cen z bota, które są ewidentnie błędne → „cena na zapytanie”
   const FIX = {
     'BC.AG.SS001167': { cena_usd: null, na_zapytanie: true }, // radar przedni T100: bot podawał $34
@@ -47,7 +47,7 @@
     const [res, extra] = await Promise.all([origFetch(input, init), getExtra()]);
     if (!res.ok) return res;
     let base = await res.json();
-    // Bot generuje też pozycje z wymyślonymi numerami (np. YC.JG.FTT25-008 „Filtr eksploatacyjny #8”).
+    // Zabezpieczenie: pokazujemy tylko części z prawdziwym numerem DJI (wymyślone pozycje usunięto z parts.json 30.11.2026).
     // Pokazujemy tylko części z prawdziwym numerem DJI. Dane w parts.json zostają bez zmian.
     const arr = (Array.isArray(base) ? base : (base.parts || []))
       .filter(p => DJI_RX.test(String(p.numer_katalogowy || '')))
