@@ -12,7 +12,7 @@
 (function () {
   const RAD = { pl: 'Radary i czujniki', en: 'Radars & Sensors', ua: 'Радари і датчики', cn: '雷达和传感器' };
   const RAD_RX = /radar|lidar|fisheye|binocular|vision sensor|radaru|lidaru|czujnik wizyjn|czujników wizyjn|czujnik stereo/i;
-  const DJI_RX = /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.[A-Z]{2}\d{6}(\.\d+)?(-\d+)?$/;
+  const DJI_RX = /^(YC|BC|CP|CY|WM|PH|FL)\.[A-Z]{2}\.([A-Z]{2}\d{6}|J\d{5})(\.(\d+|P))?(-\d+)?$/;
   // Poprawki cen z bota, które są ewidentnie błędne → „cena na zapytanie”
   const FIX = {
     'BC.AG.SS001167': { cena_usd: null, na_zapytanie: true }, // radar przedni T100: bot podawał $34
