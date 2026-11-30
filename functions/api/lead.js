@@ -18,7 +18,11 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&
 
 async function toBitrix(env, rec, host) {
   if (!env.BITRIX_WEBHOOK) return 'nie skonfigurowano';
-  const base = env.BITRIX_WEBHOOK.replace(/\/?$/, '/');
+  // Odporne na wklejenie z dopiskiem (np. …/profile.json), spacją lub bez ukośnika na końcu
+  const raw = String(env.BITRIX_WEBHOOK).trim();
+  const m = raw.match(/https?:\/\/[^\s\/]+\/rest\/\d+\/[A-Za-z0-9]+/);
+  if (!m) return 'nieprawidłowy adres webhooka (oczekiwano https://…/rest/ID/klucz/)';
+  const base = m[0] + '/';
   const fields = {
     TITLE: '[DPH] ' + (KINDS[rec.kind] || 'Zapytanie') + ' – ' + (rec.company || rec.name || rec.phone || rec.email || 'bez nazwy'),
     NAME: rec.name,
