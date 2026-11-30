@@ -47,7 +47,7 @@
     const [res, extra] = await Promise.all([origFetch(input, init), getExtra()]);
     if (!res.ok) return res;
     let base = await res.json();
-    // Bot generuje też pozycje z wymyślonymi numerami (np. YC.JG.FTT25-008 „Filtr eksploatacyjny #8”).
+    // Zabezpieczenie: pokazujemy tylko części z prawdziwym numerem DJI (wymyślone pozycje usunięto z parts.json 30.11.2026).
     // Pokazujemy tylko części z prawdziwym numerem DJI. Dane w parts.json zostają bez zmian.
     const arr = (Array.isArray(base) ? base : (base.parts || []))
       .filter(p => DJI_RX.test(String(p.numer_katalogowy || '')))
