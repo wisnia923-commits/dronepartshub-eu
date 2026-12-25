@@ -125,22 +125,14 @@
   <meta name="language" content="pl">
   <meta http-equiv="content-language" content="pl-PL">
 
-  <!-- Hreflang (4 języki) -->
-  <link rel="alternate" hreflang="pl" href="https://dronepartshub.eu/product.html?lang=pl">
-  <link rel="alternate" hreflang="en" href="https://dronepartshub.eu/product.html?lang=en">
-  <link rel="alternate" hreflang="uk" href="https://dronepartshub.eu/product.html?lang=ua">
-  <link rel="alternate" hreflang="zh" href="https://dronepartshub.eu/product.html?lang=cn">
-  <link rel="alternate" hreflang="x-default" href="https://dronepartshub.eu/product.html">
 
-  <!-- Canonical -->
-  <link rel="canonical" href="https://dronepartshub.eu/product.html">
+  <!-- Adres kanoniczny, tytuł i opis ustawia setProductSeo() po wczytaniu produktu -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Drone Parts Hub">
   <meta property="og:title" content="Szczegóły części — Drone Parts Hub">
   <meta property="og:description" content="Szczegółowe informacje o części zamiennej do drona DJI Agras. Specyfikacja, kompatybilność, cena, dostępność.">
-  <meta property="og:url" content="https://dronepartshub.eu/product.html">
   <meta property="og:image" content="https://dronepartshub.eu/images/hero-drones.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -174,7 +166,7 @@
     "inLanguage": ["pl-PL", "en-US", "uk-UA", "zh-CN"],
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://dronepartshub.eu/catalog.html?q={search_term_string}",
+      "target": "https://dronepartshub.eu/catalog?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   }
@@ -196,13 +188,13 @@
         "@type": "ListItem",
         "position": 2,
         "name": "Katalog",
-        "item": "https://dronepartshub.eu/catalog.html"
+        "item": "https://dronepartshub.eu/catalog"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Szczegóły",
-        "item": "https://dronepartshub.eu/product.html"
+        "item": "https://dronepartshub.eu/product"
       }
     ]
   }
@@ -218,12 +210,12 @@
 
 <nav class="nav">
   <div class="nav__inner">
-    <a href="index.html" class="nav__logo">DRONE<span>PARTS</span> HUB</a>
+    <a href="/" class="nav__logo">DRONE<span>PARTS</span> HUB</a>
     <ul class="nav__menu">
-      <li><a href="index.html" data-i18n="nav_home">Start</a></li>
-      <li><a href="catalog.html" data-i18n="nav_parts">Części</a></li>
-      <li><a href="index.html#drones" data-i18n="nav_drones">Drony</a></li>
-      <li><a href="contact.html" data-i18n="nav_contact">Kontakt</a></li>
+      <li><a href="/" data-i18n="nav_home">Start</a></li>
+      <li><a href="/catalog" data-i18n="nav_parts">Części</a></li>
+      <li><a href="/#drones" data-i18n="nav_drones">Drony</a></li>
+      <li><a href="/contact" data-i18n="nav_contact">Kontakt</a></li>
     </ul>
     <div class="nav__actions">
       <button class="nav__lang" onclick="toggleLang()">PL</button>
@@ -251,7 +243,7 @@
   <div class="cart-drawer__body"></div>
   <div class="cart-drawer__footer" style="display:none;">
     <div class="cart-totals"></div>
-    <button class="cart-checkout" onclick="window.location.href='checkout.html'">Przejdź do kasy</button>
+    <button class="cart-checkout" onclick="window.location.href='/checkout'">Przejdź do kasy</button>
   </div>
 </div>
 
@@ -261,11 +253,12 @@ async function loadProduct() {
   const partId = params.get('id');
   
   if (!partId) {
+    setNoindex();
     document.getElementById('productContent').innerHTML = `
       <div class="not-found">
         <h1>Brak produktu</h1>
         <p>Nie wybrano produktu. Wróć do katalogu.</p>
-        <a href="catalog.html" class="btn btn--primary">📦 Katalog części</a>
+        <a href="/catalog" class="btn btn--primary">📦 Katalog części</a>
       </div>`;
     return;
   }
@@ -279,16 +272,18 @@ async function loadProduct() {
     const part = parts.find(p => p.id == partId);
     
     if (!part) {
+      setNoindex();
       document.getElementById('productContent').innerHTML = `
         <div class="not-found">
           <h1>Nie znaleziono</h1>
           <p>Część o ID ${partId} nie istnieje w bazie.</p>
-          <a href="catalog.html" class="btn btn--primary">📦 Wróć do katalogu</a>
+          <a href="/catalog" class="btn btn--primary">📦 Wróć do katalogu</a>
         </div>`;
       return;
     }
 
     if (window.DPH_KIT) await window.DPH_KIT.ready;
+    setProductSeo(part);
     renderProduct(part, parts);
   } catch (e) {
     console.error(e);
@@ -298,6 +293,23 @@ async function loadProduct() {
         <p>${e.message}</p>
       </div>`;
   }
+}
+
+// Google: każdy produkt ma własny adres, tytuł i opis
+function setProductSeo(p) {
+  const lang = (typeof getLang === 'function' ? getLang() : STATE.lang) || 'pl';
+  const name = p[`nazwa_${lang}`] || p.nazwa_en;
+  const link = document.querySelector('link[rel="canonical"]') || document.head.appendChild(document.createElement('link'));
+  link.rel = 'canonical';
+  link.href = 'https://dronepartshub.eu/product?id=' + encodeURIComponent(p.id);
+  document.title = `${name} – DJI Agras ${p.model} | Drone Parts Hub`;
+  const d = document.querySelector('meta[name="description"]');
+  if (d) d.content = `${name}, część do DJI Agras ${p.model}, nr katalogowy ${p.numer_katalogowy}. Cena i dostępność w Drone Parts Hub.`;
+}
+
+// Brak produktu: strona nie trafia do wyszukiwarki
+function setNoindex() {
+  document.querySelectorAll('meta[name="robots"], meta[name="googlebot"]').forEach(m => { m.content = 'noindex, follow'; });
 }
 
 function renderProduct(p, allParts) {
@@ -319,9 +331,9 @@ function renderProduct(p, allParts) {
   
   document.getElementById('productContent').innerHTML = `
     <div class="product-breadcrumb">
-      <a href="index.html" data-i18n="nav_home">Start</a> / 
-      <a href="catalog.html" data-i18n="nav_parts">Części</a> / 
-      <a href="catalog.html?model=${p.model}">${p.model}</a> / 
+      <a href="/" data-i18n="nav_home">Start</a> / 
+      <a href="/catalog" data-i18n="nav_parts">Części</a> / 
+      <a href="/catalog?model=${p.model}">${p.model}</a> / 
       <span>${name}</span>
     </div>
     
@@ -440,7 +452,7 @@ function renderProduct(p, allParts) {
         ${related.map(r => {
           const rname = r[`nazwa_${lang}`] || r.nazwa_en;
           return `
-            <div class="product-card" onclick="window.location.href='product.html?id=${r.id}'">
+            <div class="product-card" onclick="window.location.href='/product?id=${r.id}'">
               <div class="product-card__img">
                 <span class="product-card__model">${r.model}</span>
                 ${r.zdjecie_url 

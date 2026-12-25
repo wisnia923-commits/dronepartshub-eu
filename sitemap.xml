@@ -22,31 +22,31 @@
 
   <!-- ═══ KATALOG ═══ -->
   <url>
-    <loc>https://dronepartshub.eu/catalog.html</loc>
+    <loc>https://dronepartshub.eu/catalog</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dronepartshub.eu/catalog.html?lang=pl"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dronepartshub.eu/catalog.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://dronepartshub.eu/catalog.html?lang=ua"/>
-    <xhtml:link rel="alternate" hreflang="zh" href="https://dronepartshub.eu/catalog.html?lang=cn"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dronepartshub.eu/catalog?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dronepartshub.eu/catalog?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://dronepartshub.eu/catalog?lang=ua"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://dronepartshub.eu/catalog?lang=cn"/>
   </url>
 
   <!-- ═══ KATALOG - filtry po modelu (dla SEO) ═══ -->
   <url>
-    <loc>https://dronepartshub.eu/catalog.html?model=T25P</loc>
+    <loc>https://dronepartshub.eu/catalog?model=T25P</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://dronepartshub.eu/catalog.html?model=T50</loc>
+    <loc>https://dronepartshub.eu/catalog?model=T50</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://dronepartshub.eu/catalog.html?model=T100</loc>
+    <loc>https://dronepartshub.eu/catalog?model=T100</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -54,32 +54,32 @@
 
   <!-- ═══ HURT ═══ -->
   <url>
-    <loc>https://dronepartshub.eu/hurt.html</loc>
+    <loc>https://dronepartshub.eu/hurt</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="pl" href="https://dronepartshub.eu/hurt.html?lang=pl"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://dronepartshub.eu/hurt.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="uk" href="https://dronepartshub.eu/hurt.html?lang=ua"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://dronepartshub.eu/hurt?lang=pl"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dronepartshub.eu/hurt?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://dronepartshub.eu/hurt?lang=ua"/>
   </url>
 
   <!-- ═══ WYNAJEM T50 ═══ -->
 
   <!-- ═══ STRONY PRAWNE ═══ -->
   <url>
-    <loc>https://dronepartshub.eu/regulamin.html</loc>
+    <loc>https://dronepartshub.eu/regulamin</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://dronepartshub.eu/polityka-prywatnosci.html</loc>
+    <loc>https://dronepartshub.eu/polityka-prywatnosci</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://dronepartshub.eu/zwroty-reklamacje.html</loc>
+    <loc>https://dronepartshub.eu/zwroty-reklamacje</loc>
     <lastmod>2026-05-02</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -88,28 +88,28 @@
   <!-- ═══ DODATKOWE: link do sitemapy produktów (jeśli ją wygenerujesz) ═══ -->
   <!--
     Wygeneruj osobny sitemap-products.xml ze wszystkimi 1537 SKU
-    Format: https://dronepartshub.eu/product.html?id=YC.JG.MT000005
+    Format: https://dronepartshub.eu/product?id=YC.JG.MT000005
     To zwiększy indeksowanie wszystkich produktów w Google.
     Użyj skryptu generate_products_sitemap.py (w folderze 5-instrukcje).
   -->
 
   <!-- ═══ STRONY INFORMACYJNE I BLOG ═══ -->
   <url>
-    <loc>https://dronepartshub.eu/about.html</loc>
+    <loc>https://dronepartshub.eu/about</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://dronepartshub.eu/contact.html</loc>
+    <loc>https://dronepartshub.eu/contact</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://dronepartshub.eu/faq.html</loc>
+    <loc>https://dronepartshub.eu/faq</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

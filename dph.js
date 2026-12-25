@@ -45,12 +45,12 @@
     d.innerHTML = (p.zdjecie_url ? '<img loading="lazy" alt="" src="' + esc(p.zdjecie_url) + '">' : '') +
       '<div style="min-width:0"><b>' + esc(p.nazwa) + '</b><small>' + esc(p.model) + ' · ' + esc(p.numer_katalogowy) + '</small>' +
       '<small><span class="dph-pr">' + esc(price(p.cena_usd)) + '</span> · ' + (p.stan_magazynowy > 0 ? t.stock : t.nostock) + '</small>' +
-      '<div class="dph-act"><button type="button">' + t.add + '</button><a href="product.html?id=' + encodeURIComponent(p.id) + '">' + t.open + '</a></div></div>';
+      '<div class="dph-act"><button type="button">' + t.add + '</button><a href="/product?id=' + encodeURIComponent(p.id) + '">' + t.open + '</a></div></div>';
     d.querySelector('button').onclick = function () {
       try {
         var st = S(); if (st && st.parts && !st.parts.some(function (x) { return x.id == p.id; })) st.parts.push({ id: p.id, model: p.model, nazwa_pl: p.nazwa_pl, nazwa_en: p.nazwa_en, nazwa_ua: p.nazwa_ua, numer_katalogowy: p.numer_katalogowy, cena_usd: p.cena_usd, zdjecie_url: p.zdjecie_url });
         addToCart(p.id);
-      } catch (e) { location.href = 'product.html?id=' + encodeURIComponent(p.id); }
+      } catch (e) { location.href = '/product?id=' + encodeURIComponent(p.id); }
     };
     list.appendChild(d);
   }
@@ -68,7 +68,7 @@
         hist.push({ role: 'user', content: q }, { role: 'assistant', content: j.reply });
         hist = hist.slice(-6);
       })
-      .catch(function () { wait.innerHTML = esc(T().err) + ' <a href="contact.html" style="color:inherit">' + esc(T().contact) + '</a>'; })
+      .catch(function () { wait.innerHTML = esc(T().err) + ' <a href="/contact" style="color:inherit">' + esc(T().contact) + '</a>'; })
       .then(function () { busy = false; });
   }
   function build() {
