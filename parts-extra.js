@@ -64,7 +64,7 @@
     const p = findPart(id);
     const code = p ? String(p.numer_katalogowy).replace(/-\d+$/, '') : '';
     const name = p ? (p['nazwa_' + L()] || p.nazwa_en || p.nazwa_pl) : '';
-    location.href = 'contact.html?czesc=' + encodeURIComponent(code) + '&nazwa=' + encodeURIComponent(name) + '&model=' + encodeURIComponent(p ? p.model : '');
+    location.href = '/contact?czesc=' + encodeURIComponent(code) + '&nazwa=' + encodeURIComponent(name) + '&model=' + encodeURIComponent(p ? p.model : '');
   };
 
   // 2) Po załadowaniu app.js: ceny null i koszyk

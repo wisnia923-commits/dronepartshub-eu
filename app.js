@@ -680,7 +680,7 @@ function renderCatalog() {
     const inStock = p.stan_magazynowy > 0 || true; // Pokaz jako dostępne (admin uzupełnia)
 
     return `
-      <div class="product-card" onclick="window.location.href='product.html?id=${p.id}'">
+      <div class="product-card" onclick="window.location.href='/product?id=${p.id}'">
         <div class="product-card__img">
           <span class="product-card__model">${p.model}</span>
           ${(() => { const img = window.DPH_KIT ? DPH_KIT.imageFor(p, STATE.parts) : p.zdjecie_url;
@@ -797,7 +797,7 @@ function renderFilters() {
       </label>
       ${models.map(m => `
         <label class="filters__option">
-          <input type="radio" name="model" value="${m}" onchange="STATE.filters.model='${m}';applyFilters()">
+          <input type="radio" name="model" value="${m}" ${STATE.filters.model === m ? 'checked' : ''} onchange="STATE.filters.model='${m}';applyFilters()">
           <span>${m}</span>
           <span class="filters__count">${modelCounts[m]}</span>
         </label>
@@ -894,7 +894,7 @@ async function init() {
       console.log('✅ Załadowano ' + STATE.parts.length + ' części');
 
       renderFilters();
-      renderCatalog();
+      if (STATE.filters.model !== 'all') applyFilters(); else renderCatalog();
     } catch (e) {
       console.error('❌ Błąd ładowania części:', e);
       const grid = document.querySelector('.products-grid');
@@ -920,7 +920,7 @@ function initCookiesBanner() {
       <div class="cookies-banner__text">
         <strong>🍪 Ta strona używa plików cookies</strong>
         Używamy cookies aby zapamiętać Twój koszyk, język i preferencje.
-        Możesz przeczytać szczegóły w naszej <a href="polityka-prywatnosci.html">Polityce prywatności</a>.
+        Możesz przeczytać szczegóły w naszej <a href="/polityka-prywatnosci">Polityce prywatności</a>.
       </div>
       <div class="cookies-banner__buttons">
         <button class="cookies-btn cookies-btn--ghost" onclick="acceptCookies('necessary')">Tylko niezbędne</button>

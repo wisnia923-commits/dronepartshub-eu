@@ -132,7 +132,7 @@
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": "https://dronepartshub.eu/catalog.html?q={search_term_string}"
+        "urlTemplate": "https://dronepartshub.eu/catalog?q={search_term_string}"
       },
       "query-input": "required name=search_term_string"
     }
@@ -151,7 +151,7 @@
     "inLanguage": ["pl-PL", "en-US", "uk-UA", "zh-CN"],
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://dronepartshub.eu/catalog.html?q={search_term_string}",
+      "target": "https://dronepartshub.eu/catalog?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   }
@@ -168,13 +168,13 @@
 <!-- NAV -->
 <nav class="nav">
   <div class="nav__inner">
-    <a href="index.html" class="nav__logo">DRONE<span>PARTS</span> HUB</a>
+    <a href="/" class="nav__logo">DRONE<span>PARTS</span> HUB</a>
     <ul class="nav__menu">
-      <li><a href="index.html" class="active" data-i18n="nav_home">Start</a></li>
-      <li><a href="catalog.html" data-i18n="nav_parts">Części</a></li>
+      <li><a href="/" class="active" data-i18n="nav_home">Start</a></li>
+      <li><a href="/catalog" data-i18n="nav_parts">Części</a></li>
       <li><a href="#drones" data-i18n="nav_drones">Drony</a></li>
-      <li><a href="about.html" data-i18n="nav_about">O nas</a></li>
-      <li><a href="contact.html" data-i18n="nav_contact">Kontakt</a></li>
+      <li><a href="/about" data-i18n="nav_about">O nas</a></li>
+      <li><a href="/contact" data-i18n="nav_contact">Kontakt</a></li>
     </ul>
     <div class="nav__actions">
       <button class="nav__lang" onclick="toggleLang()">PL</button>
@@ -204,7 +204,7 @@
         Pełen katalog 2439 pozycji z dostawą w całej UE.
       </p>
       <div class="hero__actions">
-        <a href="catalog.html" class="btn btn--primary">
+        <a href="/catalog" class="btn btn--primary">
           📦 <span data-i18n="nav_parts">Przeglądaj części</span>
         </a>
         <a href="#szukaj" onclick="return DPH.openChat()" class="btn btn--ghost">
@@ -240,7 +240,7 @@
     </div>
 
     <div class="models-grid">
-      <a href="catalog.html?model=T25" class="model-card">
+      <a href="/catalog?model=T25" class="model-card">
         <div class="model-card__visual">🛩️</div>
         <div class="model-card__body">
           <div class="model-card__name">T25P</div>
@@ -258,7 +258,7 @@
         </div>
       </a>
 
-      <a href="catalog.html?model=T50" class="model-card">
+      <a href="/catalog?model=T50" class="model-card">
         <div class="model-card__visual">🛸</div>
         <div class="model-card__body">
           <div class="model-card__name">T50</div>
@@ -276,7 +276,7 @@
         </div>
       </a>
 
-      <a href="catalog.html?model=T100" class="model-card">
+      <a href="/catalog?model=T100" class="model-card">
         <div class="model-card__visual">🚁</div>
         <div class="model-card__body">
           <div class="model-card__name">T100</div>
@@ -311,7 +311,7 @@
     </div>
     
     <div style="text-align:center;margin-top:48px;">
-      <a href="catalog.html" class="btn btn--ghost">📦 Zobacz cały katalog (2439 części) →</a>
+      <a href="/catalog" class="btn btn--ghost">📦 Zobacz cały katalog (2439 części) →</a>
     </div>
   </div>
 </section>
@@ -339,7 +339,7 @@ async function loadBestsellers() {
       const price_pln = (p.cena_usd * 4.20 * 1.05).toFixed(2);
       
       return `
-        <div class="product-card" onclick="window.location.href='product.html?id=${p.id}'" style="position:relative;">
+        <div class="product-card" onclick="window.location.href='/product?id=${p.id}'" style="position:relative;">
           ${i < 3 ? '<div style="position:absolute;top:12px;right:12px;background:var(--color-accent);color:black;padding:4px 10px;border-radius:2px;font-size:10px;font-weight:700;letter-spacing:0.1em;z-index:5;">🔥 TOP</div>' : ''}
           <div class="product-card__img">
             <span class="product-card__model">${p.model}</span>
@@ -369,7 +369,7 @@ async function loadBestsellers() {
     document.getElementById('bestsellersGrid').innerHTML = html;
   } catch (e) {
     console.error('❌ Błąd ładowania bestsellerów:', e);
-    document.getElementById('bestsellersGrid').innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--color-text-muted);">⚠️ Bestsellery niedostępne. Przejdź do <a href="catalog.html" style="color:var(--color-accent);">pełnego katalogu →</a></p>';
+    document.getElementById('bestsellersGrid').innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:var(--color-text-muted);">⚠️ Bestsellery niedostępne. Przejdź do <a href="/catalog" style="color:var(--color-accent);">pełnego katalogu →</a></p>';
   }
 }
 
@@ -609,7 +609,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <p style="font-size:18px;line-height:1.7;color:rgba(255,255,255,0.7);margin-bottom:32px;">
           Specjalizujemy się w modelach T25, T50 i T100 - 2439 części dostępnych od ręki, z numerami referencyjnymi ułatwiającymi identyfikację.
         </p>
-        <a href="contact.html" class="btn btn--primary">
+        <a href="/contact" class="btn btn--primary">
           Kontakt
         </a>
       </div>
@@ -644,25 +644,25 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="footer__col">
         <h4>Drony</h4>
         <ul>
-          <li><a href="catalog.html?model=T25">Części dla T25</a></li>
-          <li><a href="catalog.html?model=T50">Części dla T50</a></li>
-          <li><a href="catalog.html?model=T100">Części dla T100</a></li>
+          <li><a href="/catalog?model=T25">Części dla T25</a></li>
+          <li><a href="/catalog?model=T50">Części dla T50</a></li>
+          <li><a href="/catalog?model=T100">Części dla T100</a></li>
         </ul>
       </div>
       <div class="footer__col">
         <h4>Kontakt</h4>
         <ul>
-          <li><a href="contact.html">Formularz kontaktowy</a></li>
+          <li><a href="/contact">Formularz kontaktowy</a></li>
           <li><a href="mailto:order@dronepartshub.eu">order@dronepartshub.eu</a></li>
         </ul>
       </div>
       <div class="footer__col">
         <h4>Informacje</h4>
         <ul>
-          <li><a href="about.html" data-i18n="nav_about">O nas</a></li>
-          <li><a href="regulamin.html">📋 Regulamin sklepu</a></li>
-          <li><a href="polityka-prywatnosci.html">🔒 Polityka prywatności / RODO</a></li>
-          <li><a href="zwroty-reklamacje.html">🔄 Zwroty i reklamacje</a></li>
+          <li><a href="/about" data-i18n="nav_about">O nas</a></li>
+          <li><a href="/regulamin">📋 Regulamin sklepu</a></li>
+          <li><a href="/polityka-prywatnosci">🔒 Polityka prywatności / RODO</a></li>
+          <li><a href="/zwroty-reklamacje">🔄 Zwroty i reklamacje</a></li>
         </ul>
       </div>
     </div>
@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
   <div class="cart-drawer__footer" style="display:none;">
     <div class="cart-totals"></div>
-    <button class="cart-checkout" onclick="window.location.href='checkout.html'">Przejdź do kasy →</button>
+    <button class="cart-checkout" onclick="window.location.href='/checkout'">Przejdź do kasy →</button>
   </div>
 </div>
 

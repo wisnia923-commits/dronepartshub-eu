@@ -2,13 +2,13 @@
 /README.md / 302
 /INSTRUKCJA.md / 302
 /INSTRUKCJA-WGRANIA.md / 302
-/privacy-policy-bot.html /polityka-prywatnosci.html 301
-/privacy-policy-bot /polityka-prywatnosci.html 301
-/rental.html /catalog.html 301
-/rental /catalog.html 301
+/privacy-policy-bot.html /polityka-prywatnosci 301
+/privacy-policy-bot /polityka-prywatnosci 301
+/rental.html /catalog 301
+/rental /catalog 301
 # Blog tymczasowo wyłączony (21.11.2026) – usuń te linie, żeby przywrócić
-/blog.html /catalog.html 302
-/blog /catalog.html 302
-/blog-jak-wybrac-baterie.html /catalog.html 302
-/blog-kupic-czy-wynajac.html /catalog.html 302
-/blog-przepisy-2026.html /catalog.html 302
+/blog.html /catalog 302
+/blog /catalog 302
+/blog-jak-wybrac-baterie.html /catalog 302
+/blog-kupic-czy-wynajac.html /catalog 302
+/blog-przepisy-2026.html /catalog 302
